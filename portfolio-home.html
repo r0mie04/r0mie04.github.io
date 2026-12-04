@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Richard Omie Llegue, Computer Engineering graduate.">
+  <meta name="theme-color" content="#f6f3fc">
+  <title>Richard Omie Llegue | Portfolio</title>
+  <style>
+    /* =========================================================
+       PORTFOLIO TEMPLATE
+       To add content: duplicate an existing .entry, .project,
+       .skill-card, or .cert-item block and edit its text.
+       To remove content: delete that block.
+       ========================================================= */
+    :root {
+      --bg: #f6f3fc;
+      --surface: #ffffff;
+      --surface-raised: #ebe5f7;
+      --text: #2f2848;
+      --muted: #6d6587;
+      --accent: #7b5bc2;
+      --accent-2: #b093e6;
+      --border: rgba(104, 82, 160, .16);
+      --max-width: 1120px;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 86px; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 82% 0%, rgba(176,147,230,.22), transparent 38%),
+        radial-gradient(ellipse at 0% 34%, rgba(196,170,235,.16), transparent 32%),
+        var(--bg);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max-width), calc(100% - 40px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(246,243,252,.97);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { min-height: 72px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { font-weight: 850; letter-spacing: -.045em; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 23px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .menu-toggle { display: none; border: 1px solid var(--border); background: transparent; color: var(--text); border-radius: 10px; padding: 8px 12px; }
+    .button {
+      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 999px; border: 1px solid transparent;
+      background: var(--accent); color: #ffffff; font-size: .92rem; font-weight: 750;
+      transition: transform .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button.outline { background: transparent; border-color: var(--border); color: var(--text); }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 800; }
+    .hero { padding: 94px 0 82px; }
+    .hero-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 55px; align-items: center; }
+    h1 { margin: 13px 0 18px; font-size: clamp(2.7rem, 7vw, 5.1rem); line-height: 1.02; letter-spacing: -.065em; }
+    .gradient { background: linear-gradient(100deg,var(--accent),var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { color: var(--muted); max-width: 650px; font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 27px; }
+    .profile-card { padding: 25px; border: 1px solid var(--border); border-radius: 25px; background: linear-gradient(145deg,#ffffff,#f0eafa); }
+    .monogram {
+      aspect-ratio: 1; display: grid; place-items: center; border-radius: 19px;
+      border: 1px solid var(--border); background: linear-gradient(145deg,rgba(176,147,230,.3),rgba(210,190,245,.35));
+      color: var(--accent); font-size: 5rem; font-weight: 850; letter-spacing: -.08em;
+    }
+    .profile-card p { color: var(--muted); margin: 15px 0 0; font-size: .92rem; }
+    .profile-card strong { color: var(--text); }
+    section { padding: 72px 0; border-top: 1px solid var(--border); content-visibility: auto; contain-intrinsic-size: auto 600px; }
+    .hero { content-visibility: visible; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
+    h2 { margin: 7px 0 0; font-size: clamp(2rem,4vw,3rem); line-height: 1.1; letter-spacing: -.05em; }
+    .section-intro { max-width: 510px; margin: 0; color: var(--muted); }
+    .panel, .entry, .project, .skill-card, .cert-item {
+      background: rgba(255,255,255,.85); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .panel { padding: 25px; }
+    .objective { color: var(--muted); margin: 0; font-size: 1.05rem; }
+    .entries, .projects, .cert-list { display: grid; gap: 15px; }
+    .entry { padding: 23px 25px; }
+    .entry-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+    .entry h3, .project h3 { margin: 0; font-size: 1.12rem; }
+    .organization { margin: 3px 0 0; color: var(--muted); }
+    .date { color: var(--accent); font-weight: 750; font-size: .87rem; white-space: nowrap; }
+    ul.details { margin: 15px 0 0; padding-left: 20px; color: var(--muted); }
+    ul.details li + li { margin-top: 5px; }
+    .projects { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .project { padding: 24px; min-height: 100%; }
+    .project:hover, .entry:hover, .skill-card:hover { border-color: rgba(123,91,194,.45); }
+    .project-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 14px; }
+    .project-label { color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .project .date { font-size: .82rem; }
+    .project h3 { line-height: 1.35; }
+    .project .award { margin: 9px 0 0; color: var(--text); font-size: .9rem; font-weight: 700; }
+    .project ul { margin-top: 12px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+    .skill-card { padding: 20px; }
+    .skill-card h3 { margin: 0 0 12px; font-size: 1rem; }
+    .skill-list { color: var(--muted); margin: 0; }
+    .education-card { padding: 24px; }
+    .education-card h3 { margin: 0; font-size: 1.12rem; }
+    .education-card .organization { margin-top: 3px; }
+    .cert-item { padding: 15px 19px; color: var(--muted); }
+    .contact-panel {
+      padding: clamp(25px,5vw,44px); border: 1px solid var(--border); border-radius: 24px;
+      background: linear-gradient(120deg,rgba(176,147,230,.18),rgba(214,196,246,.28));
+      display: flex; align-items: center; justify-content: space-between; gap: 25px;
+    }
+    .contact-panel p { color: var(--muted); margin: 10px 0 0; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    footer { padding: 26px 0 36px; color: var(--muted); font-size: .85rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+
+    /* ---------- Photo galleries (experience + projects) ---------- */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 18px; }
+    .gallery:empty { display: none; }
+    .gallery figure { margin: 0; }
+    .gallery button {
+      display: block; width: 100%; padding: 0; border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; background: var(--surface-raised); cursor: zoom-in; aspect-ratio: 4/3;
+    }
+    .gallery button:hover { border-color: rgba(123,91,194,.5); }
+    .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gallery figcaption { margin-top: 5px; color: var(--muted); font-size: .78rem; line-height: 1.35; }
+    .lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; color: var(--text); overflow: visible; }
+    .lightbox::backdrop { background: rgba(5,8,16,.92); }
+    .lightbox img { display: block; max-width: 96vw; max-height: 82vh; object-fit: contain; border-radius: 12px; margin: 0 auto; }
+    .lightbox p { text-align: center; color: var(--muted); margin: 10px 0 0; font-size: .9rem; }
+    .lightbox .close { position: absolute; top: -44px; right: 0; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    @media(max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .profile-card { max-width: 360px; }
+      .monogram { aspect-ratio: 16/9; font-size: 4rem; }
+      .skills-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .section-heading { display: block; }
+      .section-intro { margin-top: 12px; }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+    }
+    @media(max-width: 620px) {
+      .container { width: min(var(--max-width),calc(100% - 30px)); }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 18px 22px 22px;
+        background: #faf8fe; border-bottom: 1px solid var(--border); flex-direction: column; align-items: stretch; gap: 15px;
+      }
+      .nav-links.open { display: flex; }
+      .projects, .skills-grid { grid-template-columns: 1fr; }
+      .entry-head { flex-direction: column; gap: 4px; }
+      .date { white-space: normal; }
+      section { padding: 58px 0; }
+      .contact-links { width: 100%; }
+      .contact-links .button { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <!--
+    EDITING GUIDE
+    1. Edit the text inside each section.
+    2. Add an item by copying an existing block with the same class.
+    3. Remove an item by deleting its entire block.
+    4. Add a new navigation link and section if you create a new category.
+    5. Keep your résumé at assets/resume.pdf or change the link below.
+    6. Photos: save images in an images/ folder (e.g. images/mobilecycle-1.jpg), ~1200px wide, JPG/WebP, under 300 KB each.
+    No framework, build process, or external library is required.
+  -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home">RICHARD<span>.</span>LLEGUE</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#objective">Objective</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certifications</a>
+        <a class="button" href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" style="border-top:0">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Computer Engineering · Philippines</div>
+          <h1>Richard Omie <span class="gradient">Llegue</span></h1>
+          <p class="hero-copy">Computer Engineering graduate.</p>
+          <div class="hero-actions">
+            <a class="button" href="#projects">View Projects ↗</a>
+            <a class="button outline" href="assets/resume.pdf" target="_blank" rel="noopener">View Résumé ↗</a>
+          </div>
+        </div>
+        <aside class="profile-card" aria-label="Profile">
+          <div class="monogram" aria-hidden="true">RL</div>
+          <p><strong>Richard Omie Llegue</strong><br>Santa Rosa City, Laguna, 4026</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="objective">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="eyebrow">Professional objective</div><h2>Objective</h2></div>
+        </div>
+        <div class="panel">
+          <p class="objective">To boost hands-on knowledge, while bringing quality in tasks by utilizing flexible technical solutions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="eyebrow">Professional background</div><h2>Experience</h2></div>
+        </div>
+        <div class="entries">
+          <!-- EXPERIENCE ITEM: duplicate this entire article to add another role. -->
+          <article class="entry">
+            <div class="entry-head">
+              <div>
+                <h3>Manufacturing Engineer</h3>
+                <p class="organization">Mobilecycle Technologies Inc.</p>
+              </div>
+              <span class="date">Sept 2025 – Present</span>
+            </div>
+            <ul class="details">
+              <li>Maintained solder quality using MInami screen printers, and TAMURA reflow ovens.</li>
+              <li>Programmed 20 SMT mounters, including Panasonic, CASIO, iPulse, and JUKI.</li>
+              <li>Created and optimized 50+ AOI programs using ASC International, and EKT.</li>
+              <li>Conducted functional tests using DMM, LCR meters, oscilloscopes, and DC E-load testers.</li>
+              <li>Designed 3D models using AutoCAD and printed prototypes using Anycubic with ABS/PLA filaments</li>
+              <li>Wrote work instructions, troubleshooting procedures, and technical debugging reports for NPI.</li>
+            </ul>
+            <!-- PHOTOS: put files in the images/ folder. Copy a <figure> line to add more. Missing files hide automatically. -->
+            <div class="gallery">
+                <figure><button type="button" data-full="images/mobilecycle-1.jpg" data-cap="Mobilecycle photo 1"><img src="images/mobilecycle-1.jpg" alt="Mobilecycle photo 1" loading="lazy" decoding="async" width="400" height="300" onerror="this.closest('figure').remove()"></button><figcaption>Mobilecycle photo 1</figcaption></figure>
+                <figure><button type="button" data-full="images/mobilecycle-2.jpg" data-cap="Mobilecycle photo 2"><img src="images/mobilecycle-2.jpg" alt="Mobilecycle photo 2" loading="lazy" decoding="async" width="400" height="300" onerror="this.closest('figure').remove()"></button><figcaption>Mobilecycle photo 2</figcaption></figure>
+                <figure><button type="button" data-full="images/mobilecycle-3.jpg" data-cap="Mobilecycle photo 3"><img src="images/mobilecycle-3.jpg" alt="Mobilecycle photo 3" loading="lazy" decoding="async" width="400" height="300" onerror="this.closest('figure').remove()"></button><figcaption>Mobilecycle photo 3</figcaption></figure>
+            </div>
+          </article>
+
+          <!-- EXPERIENCE ITEM: duplicate this entire article to add another role. -->
+          <article class="entry">
+            <div class="entry-head">
+              <div>
+                <h3>Management Information Systems Intern</h3>
+                <p class="organization">Ryonan Electric Philippines Corp.</p>
+              </div>
+              <span class="date">July – Aug 2024</span>
+            </div>
+            <ul class="details">
+              <li>Barcoded approximately 600 supplies and raw materials daily using BarTender.</li>
+              <li>Performed maintenance/troubleshooting of 130 Windows PCs.</li>
+              <li>Conducted fire safety audits, including monthly inspections of 86 fire extinguishers.</li>
+              <li>Designed company uniform layouts using Canva, with selected designs adopted for official use.</li>
+            </ul>
+            <!-- PHOTOS: put files in the images/ folder. Copy a <figure> line to add more. Missing files hide automatically. -->
+            <div class="gallery">
+                <figure><button type="button" data-full="images/ryonan-1.jpg" data-cap="Ryonan photo 1"><img src="images/ryonan-1.jpg" alt="Ryonan photo 1" loading="lazy" decoding="async" width="400" height="300" onerror="this.closest('figure').remove()"></button><figcaption>Ryonan photo 1</figcaption></figure>
+                <figure><button type="button" data-full="images/ryonan-2.jpg" data-cap="Ryonan photo 2"><img src="images/ryonan-2.jpg" alt="Ryonan photo 2" loading="lazy" decoding="async" width="400" height="300" onerror="this.closest('figure').remove()"></button><figcaption>Ryonan photo 2</figcaption></figure>
+                <figure><button type="button" data-full="images/ryonan-3.jpg" data-cap="Ryonan photo 3"><img src="images/ryonan-3.jpg" alt="Ryonan photo 3" loading="lazy" decoding="async" width="400" height="300" onerror="this.closest('figure').remove()"></button><figcaption>Ryonan photo 3</figcaption></figure>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="eyebrow">Selected work</div><h2>Projects</h2></div>
+        </div>
+        <div class="projects">
+          <!-- PROJECT ITEM: duplicate this article to add another project. -->
+          <article class="project">
+            <div class="project-top">
+              <span class="project-label">Research project</span>
+              <span class="date">Aug 2024 – May 2025</span>
+            </div>
+            <h3>A Step-by-step Handwritten Algebraic Solution Checker using Generative Pretrained Transformer Four Omni</h3>
+            <p class="award">Best in Thesis 2025 | Lead Researcher</p>
+            <ul class="details">
+              <li>Programmed backend using Python with ML libraries such as OpenAI API, and OpenCV.</li>
+              <li>Built JSON datasets for GPT-4o model fine-tuning and output schema structuring.</li>
+              <li>Designed GUI by integrating Pyside6 with Qt Creator.</li>
+              <li>Developed and managed PostgreSQL databases using SQLAlchemy.</li>
+              <li>Implemented ISO/IEC 25010:2023 standards for performance evaluation.</li>
+            </ul>
+            <!-- PHOTOS: put files in the images/ folder. Copy a <figure> line to add more. Missing files hide automatically. -->
+            <div class="gallery">
+                <figure><button type="button" data-full="images/thesis-1.jpg" data-cap="Thesis photo 1"><img src="images/thesis-1.jpg" alt="Thesis photo 1" loading="lazy" decoding="async" width="400" height="300" onerror="this.closest('figure').remove()"></button><figcaption>Thesis photo 1</figcaption></figure>
+                <figure><button type="button" data-full="images/thesis-2.jpg" data-cap="Thesis photo 2"><img src="images/thesis-2.jpg" alt="Thesis photo 2" loading="lazy" decoding="async" width="400" height="300" onerror="this.closest('figure').remove()"></button><figcaption>Thesis photo 2</figcaption></figure>
+                <figure><button type="button" data-full="images/thesis-3.jpg" data-cap="Thesis photo 3"><img src="images/thesis-3.jpg" alt="Thesis photo 3" loading="lazy" decoding="async" width="400" height="300" onerror="this.closest('figure').remove()"></button><figcaption>Thesis photo 3</figcaption></figure>
+            </div>
+          </article>
+
+          <!-- Copy this project block when you are ready to add another project. -->
+          <!--
+          <article class="project">
+            <div class="project-top">
+              <span class="project-label">Project category</span>
+              <span class="date">Project dates</span>
+            </div>
+            <h3>Project title</h3>
+            <p class="award">Award / Role (optional)</p>
+            <ul class="details">
+              <li>Project statement or contribution.</li>
+              <li>Project statement or contribution.</li>
+            </ul>
+            <div class="gallery"><figure><button type="button" data-full="images/new-project-1.jpg" data-cap="Caption"><img src="images/new-project-1.jpg" alt="Caption" loading="lazy" decoding="async" width="400" height="300" onerror="this.closest('figure').remove()"></button><figcaption>Caption</figcaption></figure></div>
+            <a class="project-link" href="https://github.com/your-username/project">Project link ↗</a>
+          </article>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="eyebrow">Academic background</div><h2>Education</h2></div>
+        </div>
+        <!-- EDUCATION ITEM: duplicate this panel to add another qualification. -->
+        <article class="panel education-card">
+          <h3>Bachelor of Science in Computer Engineering</h3>
+          <p class="organization">University of Cabuyao</p>
+          <ul class="details">
+            <li>Relevant Coursework: OOP, SQL, Data Structures, CAD, Microprocessors, Computer Architecture, Robotics, IoT, Emerging Technologies, Data Analysis, Technopreneurship.</li>
+            <li>Dean's List Certificate for the 1st Semester in A.Y. 2023-2024.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="eyebrow">Technical toolkit</div><h2>Skills</h2></div>
+        </div>
+        <div class="skills-grid">
+          <!-- SKILL GROUP: duplicate a .skill-card to add another category. -->
+          <article class="skill-card"><h3>Data Analysis</h3><p class="skill-list">Excel · Pandas · R Studio</p></article>
+          <article class="skill-card"><h3>Database Systems</h3><p class="skill-list">Firebase · MariaDB · MySQL · PostgreSQL · SQLAlchemy</p></article>
+          <article class="skill-card"><h3>Design</h3><p class="skill-list">AutoCAD · Canva · DrawIO · Inventor · Multisim · Proteus</p></article>
+          <article class="skill-card"><h3>Machine Learning</h3><p class="skill-list">OpenAI Developer Platform · GoogleAI Studio · OpenCV</p></article>
+          <article class="skill-card"><h3>Programming</h3><p class="skill-list">CSS · JSON · PLC Ladder Logic · Python</p></article>
+          <article class="skill-card"><h3>SMT</h3><p class="skill-list">Casio · DEK · EKT · iPulse · JUKI · Minami · Panasonic</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="eyebrow">Training and credentials</div><h2>Certifications</h2></div>
+        </div>
+        <div class="cert-list">
+          <!-- CERTIFICATION ITEM: duplicate this div to add another item. -->
+          <div class="cert-item">ISO 9001:2015 Internal Quality Auditor 2026 (June 2026)</div>
+          <div class="cert-item">DGS Programming and NPM-W2 Machine Operation Training (April 2026)</div>
+          <div class="cert-item">Certificate of Participation in Students’ Research Festival 2025 (May 2025)</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <div class="eyebrow">Contact</div>
+            <h2>Get in touch.</h2>
+            <p>Santa Rosa City, Laguna, 4026<br>Phone: (+63)905 427 2389<br>Email: omiellegue04@gmail.com</p>
+          </div>
+          <div class="contact-links">
+            <a class="button" href="mailto:omiellegue04@gmail.com">Email ↗</a>
+            <!-- Replace the placeholder URLs with your own profile links. -->
+            <a class="button outline" href="https://github.com/your-username" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="button outline" href="https://www.linkedin.com/in/your-profile/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Richard Omie Llegue</span>
+      <span>Built with HTML, CSS, and JavaScript.</span>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <button class="button outline close" type="button" id="lightboxClose">Close ✕</button>
+    <img alt="" id="lightboxImg">
+    <p id="lightboxCap"></p>
+  </dialog>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const setMenu = open => {
+      navLinks.classList.toggle('open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+    };
+    menuToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+    navLinks.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+
+    // One shared lightbox: the full-size image is only loaded while open, then released.
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    const boxCap = document.getElementById('lightboxCap');
+    document.addEventListener('click', e => {
+      const thumb = e.target.closest('.gallery button');
+      if (thumb) {
+        boxImg.src = thumb.dataset.full;
+        boxImg.alt = boxCap.textContent = thumb.dataset.cap || '';
+        box.showModal();
+      } else if (e.target === box || e.target.id === 'lightboxClose') {
+        box.close();
+      }
+    });
+    box.addEventListener('close', () => { boxImg.removeAttribute('src'); });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
